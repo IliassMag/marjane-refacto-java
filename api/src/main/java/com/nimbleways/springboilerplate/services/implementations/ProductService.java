@@ -28,14 +28,6 @@ public class ProductService {
         notificationService.sendDelayNotification(leadTime, product.getName());
     }
 
-    public void handleSeasonalProduct(Product product) {
-        strategyFor(ProductType.SEASONAL).processUnavailable(product);
-    }
-
-    public void handleExpiredProduct(Product product) {
-        strategyFor(ProductType.EXPIRABLE).processUnavailable(product);
-    }
-
     private ProductProcessingStrategy strategyFor(ProductType productType) {
         return strategies.stream()
                 .filter(strategy -> strategy.supports() == productType)

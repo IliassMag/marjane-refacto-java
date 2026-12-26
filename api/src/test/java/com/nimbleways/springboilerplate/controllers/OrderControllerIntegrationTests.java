@@ -34,9 +34,6 @@ public class OrderControllerIntegrationTests {
         @Autowired
         private MockMvc mockMvc;
 
-        @MockBean
-        private NotificationService notificationService;
-
         @Autowired
         private OrderRepository orderRepository;
 

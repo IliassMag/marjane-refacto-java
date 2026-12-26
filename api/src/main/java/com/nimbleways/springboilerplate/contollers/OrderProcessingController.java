@@ -13,11 +13,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/orders")
 @RequiredArgsConstructor
-public class OrderController {
+public class OrderProcessingController {
 
     private final OrderProcessingService orderProcessingService;
 
-    @PostMapping("{orderId}/processOrder")
+    @PostMapping("/{orderId}/processOrder")
     @ResponseStatus(HttpStatus.OK)
     public ProcessOrderResponse processOrder(@PathVariable Long orderId) {
         return orderProcessingService.processOrder(orderId);
