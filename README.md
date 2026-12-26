@@ -1,47 +1,80 @@
-# Merjane - traitement des commandes
+# Merjane : traitement des commandes
 
-Cette API Spring Boot traite les commandes et met à jour la disponibilité des
-produits. Le refactoring sépare le traitement HTTP, l'orchestration d'une
-commande et les règles propres à chaque type de produit.
+API REST qui traite une commande et met à jour le stock de chaque produit selon son type : `NORMAL`, `SEASONAL` ou `EXPIRABLE`.
 
-## Flux de traitement
+## Stack
 
-L'endpoint de traitement est `POST /api/orders/{orderId}/processOrder`.
+Java 17, Spring Boot 2.6.9, Spring Data JPA, H2 en mémoire, Liquibase, Lombok, Maven.
 
-1. Le contrôleur reçoit l'identifiant de la commande et délègue au service.
-2. `OrderProcessingService` charge la commande via `OrderRepository`. Si elle
-   n'existe pas, le traitement échoue avec `EntityNotFoundException`.
-3. Chaque produit de la commande est transmis à `ProductService`.
-4. `ProductService` convertit la valeur persistée du type en `ProductType`, puis
-   sélectionne la stratégie qui prend en charge ce type.
-5. La stratégie met à jour le produit si nécessaire et déclenche la notification
-   correspondante.
-6. Le service retourne un `ProcessOrderResponse` contenant l'identifiant de la
-   commande.
+## Lancer l'application
 
-Le champ `Product.type` reste une chaîne dans le modèle de persistance. La
-conversion est faite à la frontière du traitement avec `ProductType.from`.
-Cela évite de modifier le schéma ou les migrations de la base de données. Les
-valeurs acceptées sont `NORMAL`, `SEASONAL` et `EXPIRABLE` ; elles sont sensibles
-à la casse.
+Depuis le dossier `api` (sous Windows, remplacer `./mvnw` par `mvnw.cmd`) :
 
-## Organisation du code
+```bash
+./mvnw spring-boot:run
+```
 
-- **Contrôleur de commande** : adapte la requête HTTP et délègue le travail ; il
-  ne contient pas les règles de stock.
-- **`OrderProcessingService`** : charge la commande, traite ses produits et
-  construit la réponse.
-- **`ProductService`** : convertit le type et délègue le traitement à la
-  stratégie correspondante.
-- **`ProductProcessingStrategy`** : contrat partagé par les traitements
-  spécifiques à chaque type.
-- **Stratégies `Normal`, `Seasonal` et `Expirable`** : portent chacune les
-  décisions métier de leur type.
-- **`AbstractProductProcessingStrategy`** : partage les opérations communes de
-  sauvegarde, de décrément du stock et d'envoi des notifications.
+Au démarrage, Liquibase crée les tables. Si aucune commande n'existe, 10 produits et 4 commandes de démonstration sont insérés.
 
-Le pattern **Strategy** évite de concentrer les branches métier dans le
-contrôleur. Pour ajouter un type, il faut ajouter sa valeur à `ProductType` puis
-créer un bean Spring qui implémente `ProductProcessingStrategy` et retourne ce
-type dans `supports()`. `ProductService` reçoit les stratégies disponibles sans
-avoir à connaître leurs classes concrètes.
+## Utiliser l'API
+
+```bash
+curl -X POST http://localhost:8080/api/orders/1/processOrder
+```
+
+Réponse :
+
+```json
+{ "id": 1 }
+```
+
+Console H2 : `http://localhost:8080/api/h2-console` (URL JDBC `jdbc:h2:mem:testdb`, utilisateur `sa`, mot de passe `password`).
+
+## Tests
+
+Depuis le dossier `api` :
+
+| Commande | Portée |
+|---|---|
+| `./mvnw test` | Tests unitaires |
+| `./mvnw integration-test` | Tests d'intégration |
+| `./mvnw verify` | Tous les tests |
+
+## Structure
+
+Sous `api/src/main/java/com/nimbleways/springboilerplate` :
+
+```text
+contollers/    OrderProcessingController
+services/
+  implementations/  OrderProcessingService, ProductService, NotificationService
+  strategies/       ProductProcessingStrategy, AbstractProductProcessingStrategy,
+                    NormalProductProcessingStrategy,
+                    SeasonalProductProcessingStrategy,
+                    ExpirableProductProcessingStrategy
+repositories/  OrderRepository, ProductRepository
+entities/      Order, Product
+enums/         ProductType
+dto/product/   ProcessOrderResponse
+Application    point d'entrée et données de démonstration
+```
+
+## Fonctionnement
+
+1. `OrderProcessingController` reçoit la requête.
+2. `OrderProcessingService` charge la commande.
+3. `ProductService` choisit, pour chaque produit, la stratégie correspondant à son type.
+4. La stratégie met à jour le produit et appelle `NotificationService` si nécessaire.
+
+## Ajouter un type de produit
+
+1. Ajouter la valeur dans `ProductType`.
+2. Créer un bean qui implémente `ProductProcessingStrategy` (ou étend `AbstractProductProcessingStrategy`, dans le même package).
+3. Retourner le nouveau type dans `supports()` et ajouter les tests.
+
+## Limites connues
+
+- Le traitement d'une commande n'est pas transactionnel.
+- Retraiter une commande décrémente à nouveau le stock.
+- Les accès concurrents au stock ne sont pas protégés.
+- `NotificationService` est vide : aucune notification n'est envoyée.
