@@ -4,9 +4,11 @@ import com.nimbleways.springboilerplate.entities.Product;
 import com.nimbleways.springboilerplate.repositories.ProductRepository;
 import com.nimbleways.springboilerplate.utils.Annotations.UnitTest;
 
+import java.util.Collections;
+
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -21,8 +23,12 @@ public class MyUnitTests {
     private NotificationService notificationService;
     @Mock
     private ProductRepository productRepository;
-    @InjectMocks 
     private ProductService productService;
+
+    @BeforeEach
+    public void setUp() {
+        productService = new ProductService(productRepository, notificationService, Collections.emptyList());
+    }
 
     @Test
     public void test() {
