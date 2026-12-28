@@ -4,11 +4,13 @@ import com.nimbleways.springboilerplate.entities.Product;
 import com.nimbleways.springboilerplate.enums.ProductType;
 import com.nimbleways.springboilerplate.repositories.ProductRepository;
 import com.nimbleways.springboilerplate.services.implementations.NotificationService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 
 @Service
+@Slf4j
 public class SeasonalProductProcessingStrategy extends AbstractProductProcessingStrategy {
 
     public SeasonalProductProcessingStrategy(
@@ -25,6 +27,7 @@ public class SeasonalProductProcessingStrategy extends AbstractProductProcessing
 
     @Override
     public void process(Product product) {
+        log.info("Applying seasonal product rules to product id={}", product.getId());
         LocalDate today = LocalDate.now();
         if (today.isAfter(product.getSeasonStartDate())
                 && today.isBefore(product.getSeasonEndDate())

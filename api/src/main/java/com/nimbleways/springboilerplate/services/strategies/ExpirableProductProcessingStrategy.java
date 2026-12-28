@@ -4,11 +4,13 @@ import com.nimbleways.springboilerplate.entities.Product;
 import com.nimbleways.springboilerplate.enums.ProductType;
 import com.nimbleways.springboilerplate.repositories.ProductRepository;
 import com.nimbleways.springboilerplate.services.implementations.NotificationService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 
 @Service
+@Slf4j
 public class ExpirableProductProcessingStrategy extends AbstractProductProcessingStrategy {
 
     public ExpirableProductProcessingStrategy(
@@ -25,6 +27,7 @@ public class ExpirableProductProcessingStrategy extends AbstractProductProcessin
 
     @Override
     public void process(Product product) {
+        log.info("Applying expirable product rules to product id={}", product.getId());
         if (product.getAvailable() > 0 && product.getExpiryDate().isAfter(LocalDate.now())) {
             decrementAvailable(product);
         } else {

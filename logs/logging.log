@@ -1,0 +1,42 @@
+2026-12-28 22:14:55.953  INFO 13736 --- [restartedMain] c.n.springboilerplate.Application        : Starting Application using Java 17.0.2 on DESKTOP-3M6HBSN with PID 13736 (C:\Users\lenovo\IdeaProjects\Github\merjane-refacto-java\api\target\classes started by lenovo in C:\Users\lenovo\IdeaProjects\Github\merjane-refacto-java)
+2026-12-28 22:14:55.956  INFO 13736 --- [restartedMain] c.n.springboilerplate.Application        : The following 1 profile is active: "--spring.profiles.active=dev"
+2026-12-28 22:14:56.558  INFO 13736 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-28 22:14:56.558  INFO 13736 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-28 22:14:57.839  INFO 13736 --- [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-28 22:14:57.900  INFO 13736 --- [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 50 ms. Found 2 JPA repository interfaces.
+2026-12-28 22:14:58.612  INFO 13736 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-12-28 22:14:58.623  INFO 13736 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-28 22:14:58.624  INFO 13736 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.64]
+2026-12-28 22:14:58.723  INFO 13736 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring embedded WebApplicationContext
+2026-12-28 22:14:58.723  INFO 13736 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2164 ms
+2026-12-28 22:14:58.838  INFO 13736 --- [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-28 22:14:59.031  INFO 13736 --- [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-28 22:14:59.040  INFO 13736 --- [restartedMain] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:testdb'
+2026-12-28 22:14:59.239  INFO 13736 --- [restartedMain] liquibase.database                       : Set default schema name to PUBLIC
+2026-12-28 22:14:59.399  INFO 13736 --- [restartedMain] liquibase.lockservice                    : Successfully acquired change log lock
+2026-12-28 22:14:59.718  INFO 13736 --- [restartedMain] liquibase.changelog                      : Creating database history table with name: PUBLIC.DATABASECHANGELOG
+2026-12-28 22:14:59.721  INFO 13736 --- [restartedMain] liquibase.changelog                      : Reading from PUBLIC.DATABASECHANGELOG
+2026-12-28 22:14:59.818  INFO 13736 --- [restartedMain] liquibase.changelog                      : Table products created
+2026-12-28 22:14:59.818  INFO 13736 --- [restartedMain] liquibase.changelog                      : ChangeSet db/changelog/001-create-products.xml::create-products::Ilias MAGHRAOUI ran successfully in 7ms
+2026-12-28 22:14:59.825  INFO 13736 --- [restartedMain] liquibase.changelog                      : Table orders created
+2026-12-28 22:14:59.825  INFO 13736 --- [restartedMain] liquibase.changelog                      : ChangeSet db/changelog/002-create-orders.xml::create-orders::Ilias MAGHRAOUI ran successfully in 1ms
+2026-12-28 22:14:59.828  INFO 13736 --- [restartedMain] liquibase.changelog                      : Table order_items created
+2026-12-28 22:14:59.832  INFO 13736 --- [restartedMain] liquibase.changelog                      : Primary key added to order_items (order_id, product_id)
+2026-12-28 22:14:59.839  INFO 13736 --- [restartedMain] liquibase.changelog                      : Foreign key constraint added to order_items (order_id)
+2026-12-28 22:14:59.841  INFO 13736 --- [restartedMain] liquibase.changelog                      : Foreign key constraint added to order_items (product_id)
+2026-12-28 22:14:59.841  INFO 13736 --- [restartedMain] liquibase.changelog                      : ChangeSet db/changelog/003-create-order-items.xml::create-order-items::Ilias MAGHRAOUI ran successfully in 14ms
+2026-12-28 22:14:59.844  INFO 13736 --- [restartedMain] liquibase.lockservice                    : Successfully released change log lock
+2026-12-28 22:14:59.914  INFO 13736 --- [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-28 22:14:59.979  INFO 13736 --- [restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 5.6.9.Final
+2026-12-28 22:15:00.179  INFO 13736 --- [restartedMain] o.hibernate.annotations.common.Version   : HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-12-28 22:15:00.329  INFO 13736 --- [restartedMain] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+2026-12-28 22:15:00.368  INFO 13736 --- [restartedMain] o.h.e.boot.internal.EnversServiceImpl    : Envers integration enabled? : true
+2026-12-28 22:15:01.118  INFO 13736 --- [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-12-28 22:15:01.127  INFO 13736 --- [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-28 22:15:01.611  WARN 13736 --- [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-28 22:15:02.597  INFO 13736 --- [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint(s) beneath base path '/actuator'
+2026-12-28 22:15:02.674  WARN 13736 --- [restartedMain] .b.a.g.t.GroovyTemplateAutoConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Groovy configuration, or set spring.groovy.template.check-template-location=false)
+2026-12-28 22:15:03.032  INFO 13736 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2026-12-28 22:15:03.073  INFO 13736 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path '/api'
+2026-12-28 22:15:03.087  INFO 13736 --- [restartedMain] c.n.springboilerplate.Application        : Started Application in 7.751 seconds (JVM running for 8.541)
+2026-12-28 22:15:03.322  INFO 13736 --- [restartedMain] c.n.springboilerplate.Application        : Initialized sample inventory with 10 products and 4 orders

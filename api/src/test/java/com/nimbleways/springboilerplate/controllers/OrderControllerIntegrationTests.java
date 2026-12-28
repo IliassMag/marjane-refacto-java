@@ -12,68 +12,47 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import static org.junit.Assert.assertEquals;
-
-// import com.fasterxml.jackson.databind.ObjectMapper;
-
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.Collections;
 
-// Specify the controller class you want to test
-// This indicates to spring boot to only load UsersController into the context
-// Which allows a better performance and needs to do less mocks
+import static org.hamcrest.Matchers.is;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 @SpringBootTest
 @AutoConfigureMockMvc
-public class OrderControllerIntegrationTests {
-        @Autowired
-        private MockMvc mockMvc;
+class OrderControllerIntegrationTests {
+    @Autowired
+    private MockMvc mockMvc;
 
-        @MockBean
-        private NotificationService notificationService;
+    @Autowired
+    private OrderRepository orderRepository;
 
-        @Autowired
-        private OrderRepository orderRepository;
+    @Autowired
+    private ProductRepository productRepository;
 
-        @Autowired
-        private ProductRepository productRepository;
+    @MockBean
+    private NotificationService notificationService;
 
-        @Test
-        public void processOrderShouldReturn() throws Exception {
-                List<Product> allProducts = createProducts();
-                Set<Product> orderItems = new HashSet<Product>(allProducts);
-                Order order = createOrder(orderItems);
-                productRepository.saveAll(allProducts);
-                order = orderRepository.save(order);
-                mockMvc.perform(post("/orders/{orderId}/processOrder", order.getId())
-                                .contentType("application/json"))
-                                .andExpect(status().isOk());
-                Order resultOrder = orderRepository.findById(order.getId()).get();
-                assertEquals(resultOrder.getId(), order.getId());
-        }
+    @Test
+    void processOrderShouldReturnOrderIdAndUpdateProductAvailability() throws Exception {
+        Product product = productRepository.save(new Product(
+                null, 15, 2, "NORMAL", "USB Cable",
+                LocalDate.now().plusDays(30), LocalDate.now(), LocalDate.now().plusDays(90)));
+        Order order = new Order();
+        order.setItems(Collections.singleton(product));
+        order = orderRepository.save(order);
 
-        private static Order createOrder(Set<Product> products) {
-                Order order = new Order();
-                order.setItems(products);
-                return order;
-        }
+        mockMvc.perform(post("/orders/{orderId}/processOrder", order.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id", is(order.getId().intValue())));
 
-        private static List<Product> createProducts() {
-                List<Product> products = new ArrayList<>();
-                products.add(new Product(null, 15, 30, "NORMAL", "USB Cable", null, null, null));
-                products.add(new Product(null, 10, 0, "NORMAL", "USB Dongle", null, null, null));
-                products.add(new Product(null, 15, 30, "EXPIRABLE", "Butter", LocalDate.now().plusDays(26), null,
-                                null));
-                products.add(new Product(null, 90, 6, "EXPIRABLE", "Milk", LocalDate.now().minusDays(2), null, null));
-                products.add(new Product(null, 15, 30, "SEASONAL", "Watermelon", null, LocalDate.now().minusDays(2),
-                                LocalDate.now().plusDays(58)));
-                products.add(new Product(null, 15, 30, "SEASONAL", "Grapes", null, LocalDate.now().plusDays(180),
-                                LocalDate.now().plusDays(240)));
-                return products;
-        }
+        Product updatedProduct = productRepository.findAll().stream()
+                .filter(savedProduct -> savedProduct.getId().equals(product.getId()))
+                .findFirst()
+                .orElseThrow();
+        assertEquals(1, updatedProduct.getAvailable());
+    }
 }

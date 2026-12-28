@@ -32,8 +32,6 @@ class ProductServiceTests {
     @BeforeEach
     void setUp() {
         productService = new ProductService(
-                productRepository,
-                notificationService,
                 List.of(
                         new NormalProductProcessingStrategy(productRepository, notificationService),
                         new SeasonalProductProcessingStrategy(productRepository, notificationService),
